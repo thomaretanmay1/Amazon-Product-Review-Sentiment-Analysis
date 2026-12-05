@@ -1,0 +1,226 @@
+{
+ "versions": {
+  "python": "3.13.18",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "sklearn": "1.6.1",
+  "matplotlib": "3.11.2"
+ },
+ "dataset": {
+  "rows": 1000,
+  "positive": 500,
+  "negative": 500,
+  "train": 800,
+  "test": 200
+ },
+ "ablation": [
+  {
+   "vectorizer": "Count (uni)",
+   "variant": "clean",
+   "features": 1551,
+   "accuracy": 0.815,
+   "f1": 0.8141
+  },
+  {
+   "vectorizer": "TF-IDF (uni)",
+   "variant": "clean",
+   "features": 1551,
+   "accuracy": 0.8,
+   "f1": 0.8
+  },
+  {
+   "vectorizer": "TF-IDF (uni+bi)",
+   "variant": "clean",
+   "features": 1469,
+   "accuracy": 0.825,
+   "f1": 0.8223
+  },
+  {
+   "vectorizer": "TF-IDF (uni+bi)",
+   "variant": "stopwords removed",
+   "features": 706,
+   "accuracy": 0.765,
+   "f1": 0.7685
+  },
+  {
+   "vectorizer": "TF-IDF (uni+bi)",
+   "variant": "raw text",
+   "features": 1464,
+   "accuracy": 0.82,
+   "f1": 0.8163
+  }
+ ],
+ "models": [
+  {
+   "model": "Logistic Regression",
+   "accuracy": 0.815,
+   "precision": 0.8462,
+   "recall": 0.77,
+   "f1": 0.8063,
+   "cv_acc": "0.815 +/- 0.022",
+   "cv_f1": "0.806 +/- 0.026"
+  },
+  {
+   "model": "Multinomial NB",
+   "accuracy": 0.835,
+   "precision": 0.8526,
+   "recall": 0.81,
+   "f1": 0.8308,
+   "cv_acc": "0.821 +/- 0.021",
+   "cv_f1": "0.825 +/- 0.020"
+  },
+  {
+   "model": "Linear SVC",
+   "accuracy": 0.815,
+   "precision": 0.8316,
+   "recall": 0.79,
+   "f1": 0.8103,
+   "cv_acc": "0.832 +/- 0.019",
+   "cv_f1": "0.831 +/- 0.019"
+  },
+  {
+   "model": "Random Forest",
+   "accuracy": 0.845,
+   "precision": 0.8557,
+   "recall": 0.83,
+   "f1": 0.8426,
+   "cv_acc": "0.766 +/- 0.020",
+   "cv_f1": "0.757 +/- 0.026"
+  }
+ ],
+ "grid": {
+  "best_params": {
+   "clf__C": "10.0",
+   "tfidf__min_df": "1",
+   "tfidf__ngram_range": "(1, 2)",
+   "tfidf__sublinear_tf": "False"
+  },
+  "best_cv_f1": 0.8298
+ },
+ "final": {
+  "accuracy": 0.805,
+  "precision": 0.8211,
+  "recall": 0.78,
+  "f1": 0.8,
+  "auc": 0.9011
+ },
+ "confusion_matrix": [
+  [
+   83,
+   17
+  ],
+  [
+   22,
+   78
+  ]
+ ],
+ "top_positive": [
+  "great",
+  "good",
+  "works",
+  "excellent",
+  "well",
+  "best",
+  "nice",
+  "and",
+  "love",
+  "easy"
+ ],
+ "top_negative": [
+  "not",
+  "poor",
+  "bad",
+  "disappointed",
+  "worst",
+  "horrible",
+  "doesn",
+  "don",
+  "if",
+  "the battery"
+ ],
+ "demo": [
+  {
+   "review": "Great phone, works perfectly and the price is excellent.",
+   "predicted": "positive",
+   "p(positive)": 0.999
+  },
+  {
+   "review": "Terrible quality, broke after one week.",
+   "predicted": "negative",
+   "p(positive)": 0.092
+  },
+  {
+   "review": "Not bad, but the charger stopped working.",
+   "predicted": "negative",
+   "p(positive)": 0.04
+  },
+  {
+   "review": "I love everything about this device.",
+   "predicted": "positive",
+   "p(positive)": 0.859
+  },
+  {
+   "review": "Waste of money, do not buy it.",
+   "predicted": "negative",
+   "p(positive)": 0.006
+  },
+  {
+   "review": "The screen is crisp and the sound is clear.",
+   "predicted": "positive",
+   "p(positive)": 0.901
+  },
+  {
+   "review": "Arrived late and the manual was missing.",
+   "predicted": "negative",
+   "p(positive)": 0.359
+  },
+  {
+   "review": "Absolutely perfect case, exactly as described.",
+   "predicted": "positive",
+   "p(positive)": 0.772
+  }
+ ],
+ "errors": [
+  {
+   "review": "Five star Plus, plus.",
+   "true": 1,
+   "predicted": 0
+  },
+  {
+   "review": "i got this phone around the end of may and i'm completely unhappy with it.",
+   "true": 0,
+   "predicted": 1
+  },
+  {
+   "review": "I've had this bluetoooth headset for some time now and still not comfortable with the way it fits on the ear.",
+   "true": 0,
+   "predicted": 1
+  },
+  {
+   "review": "Because both ears are occupied, background is not distracting at all.",
+   "true": 1,
+   "predicted": 0
+  },
+  {
+   "review": "Car charger as well as AC charger are included to make sure you never run out of juice.Highy recommended",
+   "true": 1,
+   "predicted": 0
+  },
+  {
+   "review": "My Sanyo has survived dozens of drops on blacktop without ill effect.",
+   "true": 1,
+   "predicted": 0
+  },
+  {
+   "review": "Incredible!.",
+   "true": 1,
+   "predicted": 0
+  },
+  {
+   "review": "Lasted one day and then blew up.",
+   "true": 0,
+   "predicted": 1
+  }
+ ],
+ "n_errors": 39
+}
